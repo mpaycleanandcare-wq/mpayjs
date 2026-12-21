@@ -511,26 +511,202 @@ body[data-active-view="social"] { padding-bottom:0 !important; }
 }
 </style>
 
-<style id="selma-v30-hero-transparent-orbit">
-/* V30: transparent Selma emblem with centered, symmetrical orbital rings. */
-.selma-home-hero-visual-stack{position:relative;z-index:1;display:flex;flex-direction:column;align-self:center;align-items:center;gap:clamp(12px,1.8vw,20px);min-width:0;width:100%}
-.selma-home-hero-art{position:relative;isolation:isolate;display:grid;place-items:center;width:min(100%,390px);aspect-ratio:1/1;min-height:0;overflow:visible;border:0;border-radius:50%;padding:0;background:transparent;box-shadow:none}
-.selma-home-hero-art::before,.selma-home-hero-art::after{content:"";position:absolute;left:50%;top:50%;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%)}
-.selma-home-hero-art::before{width:96%;height:96%;z-index:0;border:1.5px solid rgba(2,179,189,.32);background:conic-gradient(from 0deg,transparent 0 28%,rgba(2,179,189,.9) 36%,transparent 43% 72%,rgba(22,160,133,.72) 82%,transparent 90%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));animation:selmaOrbitClockwise 22s linear infinite;filter:drop-shadow(0 0 5px rgba(2,179,189,.18))}
-.selma-home-hero-art::after{width:86%;height:86%;z-index:0;border:1px dashed rgba(22,160,133,.48);animation:selmaOrbitCounter 31s linear infinite}
-.selma-home-hero-video{position:relative;z-index:1;display:block;width:88%;height:88%;min-height:0;max-height:none;aspect-ratio:1/1;object-fit:contain;object-position:center;border:0;border-radius:50%;background:transparent;filter:drop-shadow(0 10px 20px rgba(2,94,99,.12))}
+<style id="selma-v29-hero-gradient-frame">
+/* V29: premium animated gradient frame around hero video; preserve the established two-column hero composition. */
+.selma-home-hero-visual-stack{position:relative;z-index:1;display:flex;flex-direction:column;align-self:center;gap:clamp(12px,1.8vw,20px);min-width:0;width:100%}
+.selma-home-hero-art{position:relative;isolation:isolate;display:block;min-width:0;min-height:0;width:100%;aspect-ratio:1.07/1;padding:4px;overflow:hidden;border-radius:27px;background:linear-gradient(145deg,#e8fbf9,#c9f2ef);box-shadow:0 12px 30px rgba(2,94,99,.10)}
+.selma-home-hero-art::before{content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;background:conic-gradient(from 0deg,#16C2E1 0deg,#02B3BD 95deg,#16A085 185deg,#FF526B 270deg,#16C2E1 360deg);animation:selmaHeroFrameSpin 8s linear infinite;will-change:transform}
+.selma-home-hero-art::after{content:"";position:absolute;inset:4px;z-index:0;border-radius:22px;background:linear-gradient(145deg,#dff8f6,#c8f1ed);pointer-events:none}
+.selma-home-hero-video{position:relative;z-index:1;display:block;width:100%;height:100%;min-height:0;max-height:none;aspect-ratio:1.07/1;object-fit:cover;object-position:center;border:0;border-radius:22px;background:#d8f5f2}
 .selma-home-hero-brand-signature{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:3px 8px 0;text-align:center;color:#025E63}
 .selma-home-hero-brand-signature b{font-size:clamp(1.45rem,3.1vw,2.35rem);font-weight:950;line-height:1;letter-spacing:.25em}
 .selma-home-hero-brand-signature span{font-size:clamp(.62rem,1.15vw,.82rem);font-weight:850;letter-spacing:.11em;line-height:1.35}
-@keyframes selmaOrbitClockwise{to{transform:translate(-50%,-50%) rotate(360deg)}}
-@keyframes selmaOrbitCounter{to{transform:translate(-50%,-50%) rotate(-360deg)}}
-@media(max-width:700px){.selma-home-hero-visual-stack{gap:9px}.selma-home-hero-art{width:min(78vw,290px)}.selma-home-hero-video{width:88%;height:88%}.selma-home-hero-brand-signature{gap:3px;padding-top:1px}.selma-home-hero-brand-signature b{font-size:1.35rem}.selma-home-hero-brand-signature span{font-size:.58rem;letter-spacing:.09em}}
-@media(prefers-reduced-motion:reduce){.selma-home-hero-art::before,.selma-home-hero-art::after{animation:none!important}}
+@keyframes selmaHeroFrameSpin{to{transform:rotate(360deg)}}
+@media(max-width:700px){.selma-home-hero-visual-stack{gap:10px}.selma-home-hero-art{width:100%;aspect-ratio:1.35/1;min-height:0;padding:3px;border-radius:21px}.selma-home-hero-art::after{inset:3px;border-radius:17px}.selma-home-hero-video{aspect-ratio:1.35/1;border-radius:17px}.selma-home-hero-brand-signature{gap:3px;padding-top:2px}.selma-home-hero-brand-signature b{font-size:1.35rem}.selma-home-hero-brand-signature span{font-size:.58rem;letter-spacing:.09em}}
+@media(prefers-reduced-motion:reduce){.selma-home-hero-art::before{animation:none;background:linear-gradient(115deg,#16C2E1,#02B3BD,#16A085,#FF526B)}}
 </style>
+
+<style id="selma-premium-glass-product-detail-v28">
+/* V28 — Product Detail Glass UI. Brand palette retained: Selma teal, turquoise, white and gold. */
+#menu-experience{
+  position:relative!important;isolation:isolate;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 8% 10%,rgba(2,179,189,.13),transparent 34%),
+    radial-gradient(ellipse at 94% 26%,rgba(2,94,99,.10),transparent 32%),
+    linear-gradient(145deg,#f8ffff 0%,#eaf9f7 48%,#f7ffff 100%)!important;
+  color:#123f40!important;
+}
+#menu-experience:before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(circle at 18% 28%,rgba(255,255,255,.88),transparent 23%),
+    radial-gradient(circle at 82% 72%,rgba(2,179,189,.09),transparent 26%);
+}
+#menu-experience .menu-intro{max-width:1320px;margin:0 auto clamp(18px,2.8vw,30px)!important}
+#menu-experience .menu-heading{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:clamp(18px,3vw,30px);
+  border:1px solid rgba(255,255,255,.9);border-radius:26px;
+  background:rgba(255,255,255,.56);
+  -webkit-backdrop-filter:blur(22px) saturate(145%);backdrop-filter:blur(22px) saturate(145%);
+  box-shadow:0 16px 42px rgba(2,94,99,.09),inset 0 1px 0 rgba(255,255,255,.9);
+}
+#menu-experience .menu-heading h2{margin:7px 0 5px;color:#025e63!important;font-size:clamp(2rem,5vw,3.2rem)!important;font-weight:950!important;letter-spacing:-.055em;line-height:1.02}
+#menu-experience .menu-heading p{margin:0;color:#527276!important;font-size:clamp(.85rem,1.5vw,1rem);max-width:48ch}
+#menu-experience .eyebrow{color:#b78a00!important;letter-spacing:.2em}
+#menu-cart-shortcut{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:62px;padding:10px 18px;border:1px solid rgba(255,255,255,.88);border-radius:18px;
+  background:linear-gradient(135deg,#02b3bd,#16c2e1);color:#003c40;
+  box-shadow:0 12px 28px rgba(2,179,189,.2);font-weight:900;
+}
+#menu-cart-shortcut i{width:23px;height:23px}
+#menu-cart-shortcut b{display:grid;place-items:center;min-width:32px;height:32px;padding:0 8px;border-radius:50%;background:#ffb703;color:#183d3d;font-size:.9rem}
+#main-nav{
+  padding:clamp(9px,1.4vw,15px)!important;border:1px solid rgba(255,255,255,.88)!important;border-radius:23px!important;
+  background:rgba(255,255,255,.48)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(150%)!important;backdrop-filter:blur(24px) saturate(150%)!important;
+  box-shadow:0 12px 32px rgba(2,94,99,.08),inset 0 1px 0 rgba(255,255,255,.92)!important;
+}
+#main-nav .category-tabs{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:clamp(6px,1vw,11px)!important}
+#main-nav .nav-button{
+  min-width:0;min-height:54px!important;padding:9px 8px!important;border:1px solid rgba(2,94,99,.13)!important;border-radius:16px!important;
+  background:rgba(255,255,255,.55)!important;color:#28565a!important;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);font-weight:850;
+}
+#main-nav .nav-button i{color:#02aab4!important}
+#main-nav .nav-button.active{
+  border-color:rgba(2,179,189,.58)!important;background:linear-gradient(140deg,#02aeb8,#0c858b)!important;
+  color:#fff!important;box-shadow:0 9px 22px rgba(2,137,145,.2),inset 0 1px 0 rgba(255,255,255,.32)!important;
+}
+#main-nav .nav-button.active i{color:#fff!important}
+#menu-experience .menu-subcategory{padding:clamp(13px,2vw,20px);margin:0 0 22px;border:1px solid rgba(255,255,255,.84);border-radius:24px;background:rgba(255,255,255,.28);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 12px 32px rgba(2,94,99,.055)}
+#menu-experience .subcategory-heading{
+  margin:0 0 16px!important;padding:9px 14px!important;border:0!important;border-left:5px solid #02b3bd!important;border-radius:0 13px 13px 0!important;
+  background:linear-gradient(90deg,rgba(2,179,189,.15),rgba(255,255,255,.06))!important;color:#025e63!important;
+  font-size:clamp(1rem,2vw,1.28rem)!important;font-weight:950!important;letter-spacing:-.025em;
+}
+#menu-experience .menu-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(10px,1.5vw,18px)!important}
+#menu-experience .menu-item-desc{
+  position:relative!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:9px!important;
+  min-width:0!important;min-height:clamp(205px,23vw,275px)!important;height:100%!important;padding:clamp(10px,1.4vw,16px)!important;
+  border:1px solid rgba(255,255,255,.88)!important;border-radius:22px!important;overflow:hidden!important;
+  background:rgba(255,255,255,.43)!important;color:#123f40!important;text-align:left!important;
+  -webkit-backdrop-filter:blur(22px) saturate(155%)!important;backdrop-filter:blur(22px) saturate(155%)!important;
+  box-shadow:0 12px 30px rgba(2,94,99,.085),inset 0 1px 0 rgba(255,255,255,.94)!important;
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease!important;
+}
+#menu-experience .menu-item-desc:before{
+  content:"";position:absolute;inset:0 0 auto;height:42%;pointer-events:none;
+  background:linear-gradient(145deg,rgba(255,255,255,.46),transparent 75%);
+}
+#menu-experience .menu-item-desc:hover,#menu-experience .menu-item-desc:focus-visible{
+  transform:translateY(-4px)!important;border-color:rgba(2,179,189,.55)!important;
+  background:rgba(255,255,255,.61)!important;box-shadow:0 18px 38px rgba(2,94,99,.14),inset 0 1px 0 #fff!important;
+}
+#menu-experience .menu-item-desc .product-visual{
+  position:relative;z-index:1;display:grid!important;place-items:center!important;width:100%!important;
+  height:clamp(100px,12vw,154px)!important;min-height:0!important;margin:0 0 3px!important;flex:0 0 auto!important;
+  border:1px solid rgba(255,255,255,.8)!important;border-radius:17px!important;
+  background:linear-gradient(145deg,rgba(2,179,189,.23),rgba(255,255,255,.7) 54%,rgba(2,94,99,.10))!important;
+  color:#025e63!important;font-size:clamp(2.4rem,5vw,4rem)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 7px 18px rgba(2,94,99,.07);
+}
+#menu-experience .menu-item-icon{display:none!important}
+#menu-experience .menu-item-desc strong{
+  position:relative;z-index:1;display:block!important;min-width:0;color:#064f53!important;
+  font-size:clamp(.88rem,1.2vw,1.06rem)!important;font-weight:950!important;line-height:1.28!important;letter-spacing:-.025em;
+}
+#menu-experience .menu-item-desc .menu-price{
+  position:relative;z-index:1;display:inline-flex!important;align-self:flex-start!important;margin:0!important;padding:6px 11px!important;
+  border:1px solid rgba(255,183,3,.34);border-radius:10px!important;background:rgba(255,183,3,.94)!important;
+  color:#4b3b00!important;font-size:.82rem!important;font-weight:950!important;box-shadow:0 4px 12px rgba(183,138,0,.12);
+}
+#menu-experience .menu-item-desc small{position:relative;z-index:1;color:#527276!important;font-size:.76rem!important;line-height:1.35!important}
+#menu-experience .menu-item-desc .product-add-icon{
+  position:absolute!important;z-index:2;right:12px!important;bottom:12px!important;display:grid!important;place-items:center!important;
+  width:43px!important;height:43px!important;min-width:43px!important;border:1px solid rgba(255,255,255,.75)!important;border-radius:14px!important;
+  background:linear-gradient(145deg,#02b3bd,#0b8d94)!important;color:#fff!important;box-shadow:0 8px 18px rgba(2,137,145,.2)!important;
+}
+#menu-experience .menu-item-desc .product-add-icon svg{width:19px!important;height:19px!important}
+#menu-experience .menu-item-desc.addon-card{border-style:dashed!important}
+#selma-cart-open{border:1px solid rgba(255,255,255,.9)!important}
+/* Product detail: modal becomes a focused, portrait product page inspired by reference B. */
+#selma-add-confirm.open{
+  display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important;
+  background:rgba(3,48,51,.36)!important;-webkit-backdrop-filter:blur(18px) saturate(125%)!important;backdrop-filter:blur(18px) saturate(125%)!important;
+}
+#selma-add-confirm .selma-skeleton-backdrop{display:none!important}
+#selma-add-confirm .selma-panel{
+  position:relative!important;display:flex!important;flex-direction:column!important;gap:13px!important;
+  width:min(100%,510px)!important;max-height:min(92svh,900px)!important;overflow:auto!important;
+  padding:clamp(16px,3vw,26px)!important;border:1px solid rgba(255,255,255,.92)!important;border-radius:30px!important;
+  background:linear-gradient(155deg,rgba(255,255,255,.94),rgba(230,250,248,.88))!important;
+  color:#123f40!important;-webkit-backdrop-filter:blur(26px) saturate(155%)!important;backdrop-filter:blur(26px) saturate(155%)!important;
+  box-shadow:0 28px 90px rgba(0,54,57,.28),inset 0 1px 0 #fff!important;
+  animation:selmaDetailEnter .28s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes selmaDetailEnter{from{opacity:0;transform:translateY(18px) scale(.975)}to{opacity:1;transform:none}}
+#selma-add-confirm .confirm-mark{
+  display:grid!important;place-items:center!important;width:100%!important;height:clamp(190px,36vh,330px)!important;min-height:190px!important;
+  margin:0!important;border:1px solid rgba(255,255,255,.94)!important;border-radius:24px!important;
+  background:
+    radial-gradient(circle at 50% 44%,rgba(255,255,255,.95) 0 23%,transparent 24%),
+    linear-gradient(145deg,rgba(2,179,189,.24),rgba(255,255,255,.78) 52%,rgba(2,94,99,.12))!important;
+  color:#025e63!important;font-size:clamp(5rem,18vw,9rem)!important;line-height:1;
+  box-shadow:inset 0 1px 0 #fff,0 12px 28px rgba(2,94,99,.09)!important;
+}
+#selma-add-confirm #selma-add-confirm-title{margin:0!important;color:#025e63!important;font-size:clamp(1.5rem,4vw,2.1rem)!important;font-weight:950!important;letter-spacing:-.045em}
+#selma-add-confirm #selma-confirm-product{margin:-7px 0 0!important;color:#315f62!important;font-size:1rem!important;font-weight:800!important}
+#selma-add-confirm #selma-confirm-options{display:grid;gap:9px}
+#selma-add-confirm .selma-label{margin:0!important;color:#025e63!important;font-weight:900!important}
+#selma-add-confirm .selma-field{border:1px solid rgba(2,94,99,.2)!important;border-radius:13px!important;background:rgba(255,255,255,.72)!important;color:#123f40!important}
+#selma-add-confirm .selma-action{min-height:54px!important;border:1px solid #02aab4!important;border-radius:15px!important;background:linear-gradient(135deg,#02b3bd,#0a858b)!important;color:#fff!important;box-shadow:0 9px 22px rgba(2,137,145,.2)!important}
+#selma-add-confirm .selma-secondary{min-height:48px!important;border:1px solid rgba(2,94,99,.22)!important;border-radius:14px!important;background:rgba(255,255,255,.66)!important;color:#025e63!important}
+#selma-add-confirm .selma-text-cancel{color:#638184!important}
+@media(max-width:700px){
+  #menu-experience .menu-heading{align-items:flex-start;padding:17px 15px;border-radius:21px}
+  #menu-experience .menu-heading h2{font-size:clamp(1.8rem,8vw,2.45rem)!important}
+  #menu-cart-shortcut{min-height:48px;padding:7px 9px;gap:6px;border-radius:14px;font-size:.78rem}
+  #menu-cart-shortcut i{width:19px;height:19px}
+  #menu-cart-shortcut b{min-width:26px;height:26px;font-size:.76rem}
+  #main-nav .category-tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+  #main-nav .nav-button{min-height:48px!important;padding:7px 4px!important;border-radius:14px!important;font-size:.72rem}
+  #menu-experience .menu-subcategory{padding:11px;margin-bottom:15px;border-radius:20px}
+  #menu-experience .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  #menu-experience .menu-item-desc{min-height:clamp(190px,57vw,245px)!important;padding:9px!important;border-radius:18px!important;gap:8px!important}
+  #menu-experience .menu-item-desc .product-visual{height:clamp(92px,29vw,132px)!important;font-size:clamp(2.5rem,11vw,3.6rem)!important;border-radius:14px!important}
+  #menu-experience .menu-item-desc strong{font-size:clamp(.78rem,3.4vw,.94rem)!important}
+  #menu-experience .menu-item-desc .menu-price{font-size:.74rem!important;padding:5px 8px!important}
+  #menu-experience .menu-item-desc small{font-size:.68rem!important}
+  #menu-experience .menu-item-desc .product-add-icon{right:9px!important;bottom:9px!important;width:36px!important;height:36px!important;min-width:36px!important;border-radius:12px!important}
+  #selma-add-confirm.open{align-items:flex-end!important}
+  #selma-add-confirm .selma-panel{
+    width:100%!important;max-width:none!important;max-height:94svh!important;padding:14px 16px calc(16px + env(safe-area-inset-bottom))!important;
+    border-radius:28px 28px 0 0!important;gap:11px!important;
+  }
+  #selma-add-confirm .confirm-mark{height:clamp(190px,32vh,280px)!important;min-height:190px!important;border-radius:21px!important}
+}
+@media(max-width:370px){
+  #menu-experience .menu-heading{gap:9px}
+  #menu-cart-shortcut span{display:none}
+  #menu-experience .menu-grid{gap:8px!important}
+  #menu-experience .menu-item-desc{min-height:185px!important;padding:8px!important}
+}
+@media(min-width:701px){
+  #menu-experience .menu-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #selma-add-confirm .selma-panel{animation:none!important}
+  #menu-experience .menu-item-desc{transition:none!important}
+}
+</style>
+
 </head>
 <body class="install-locked">
 <audio id="click-sound" preload="auto" src="https://cdn.freesound.org/previews/403/403009_5121236-lq.mp3"></audio>
-<section class="selma-welcome" id="selma-home" data-primary-view="home"><div class="welcome-kicker">WELCOME TO SELMA</div><h1>Selma Resto &amp; Cafe</h1><p>Tempat singgah untuk menikmati hidangan pilihan, kopi dan minuman segar, serta momen kebersamaan. Berlokasi di Banjar, Selma menyambut Anda untuk makan, ngopi, dan hangout dalam suasana nyaman.</p><span class="welcome-location"><i data-lucide="map-pin"></i> Banjar, Jawa Barat</span></section><section class="selma-home-hero" data-primary-view="home" aria-label="Selma Resto and Cafe hero banner"><div class="selma-home-hero-visual-stack"><div class="selma-home-hero-art" aria-label="Animasi identitas visual Selma"><video class="selma-home-hero-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" aria-label="Animasi logo Selma"><source src="./selma-hero-transparent.webm" type="video/webm"/></video></div><div class="selma-home-hero-brand-signature"><b>SELMA</b><span>EVERY MOMENT DELICIOUS</span></div></div><div class="selma-home-hero-copy"><span class="selma-home-hero-kicker">RESTO · CAFE · GOOD MOMENTS</span><h2>Rasa yang Mengundang,<br/><em>Suasana yang Dirindukan.</em></h2><p>Nikmati hidangan favorit, kopi, dan waktu berkualitas bersama orang-orang terdekat di Selma Resto &amp; Cafe.</p><a class="selma-home-hero-cta" href="#menu-experience" data-footer-view="menu">Jelajahi Menu <i data-lucide="arrow-up-right"></i></a></div></section><nav aria-label="Navigasi utama" class="w-full max-w-7xl mx-auto p-3 mt-4 glass-effect shadow-lg rounded-2xl" id="selma-primary-nav"><div class="primary-nav-inner"><a class="selma-primary-link active" href="#selma-home" data-view-target="home"><img alt="" aria-hidden="true" loading="lazy" src="https://ik.imagekit.io/mpaycleancare/MPAY%20JS/home-svgrepo-com.svg"/><span>Beranda</span></a><a class="selma-primary-link" href="#menu-experience" data-view-target="menu"><img alt="" aria-hidden="true" loading="lazy" src="https://ik.imagekit.io/mpaycleancare/MPAY%20JS/order-food-svgrepo-com.svg"/><span>Menu</span></a><a class="selma-primary-link" href="#selma-reservation" data-view-target="reservation" id="open-order-from-nav"><img alt="" aria-hidden="true" loading="lazy" src="https://ik.imagekit.io/mpaycleancare/MPAY%20JS/venue-booking-svgrepo-com.svg"/><span>Reservasi</span></a><a class="selma-primary-link" href="#selma-social" data-view-target="social"><img alt="" aria-hidden="true" loading="lazy" src="https://ik.imagekit.io/mpaycleancare/MPAY%20JS/social-network-social-media-svgrepo-com.svg"/><span>Sosial Media</span></a></div></nav><div class="w-full max-w-7xl mx-auto glass-effect shadow-lg rounded-2xl relative mt-4 overflow-hidden" id="promo-carousel" data-primary-view="home">
+<section class="selma-welcome" id="selma-home" data-primary-view="home"><div class="welcome-kicker">WELCOME TO SELMA</div><h1>Selma Resto &amp; Cafe</h1><p>Tempat singgah untuk menikmati hidangan pilihan, kopi dan minuman segar, serta momen kebersamaan. Berlokasi di Banjar, Selma menyambut Anda untuk makan, ngopi, dan hangout dalam suasana nyaman.</p><span class="welcome-location"><i data-lucide="map-pin"></i> Banjar, Jawa Barat</span></section><section class="selma-home-hero" data-primary-view="home" aria-label="Selma Resto and Cafe hero banner"><div class="selma-home-hero-visual-stack"><div class="selma-home-hero-art" aria-label="Animasi identitas visual Selma"><video class="selma-home-hero-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" aria-label="Animasi logo Selma"><source src="https://ik.imagekit.io/mpaycleancare/halaman_1/animation%20selma%20hero%20image.webm" type="video/webm"/></video></div><div class="selma-home-hero-brand-signature"><b>SELMA</b><span>EVERY MOMENT DELICIOUS</span></div></div><div class="selma-home-hero-copy"><span class="selma-home-hero-kicker">RESTO · CAFE · GOOD MOMENTS</span><h2>Rasa yang Mengundang,<br/><em>Suasana yang Dirindukan.</em></h2><p>Nikmati hidangan favorit, kopi, dan waktu berkualitas bersama orang-orang terdekat di Selma Resto &amp; Cafe.</p><a class="selma-home-hero-cta" href="#menu-experience" data-footer-view="menu">Jelajahi Menu <i data-lucide="arrow-up-right"></i></a></div></section><nav aria-label="Navigasi utama" class="w-full max-w-7xl mx-auto p-3 mt-4 glass-effect shadow-lg rounded-2xl" id="selma-primary-nav"><div class="primary-nav-inner"><a class="selma-primary-link active" href="#selma-home" data-view-target="home"><img alt="" aria-hidden="true" loading="lazy" src="https://ik.imagekit.io/mpaycleancare/MPAY%20JS/home-svgrepo-com.svg"/><span>Beranda</span></a><a class="selma-primary-link" href="#menu-experience" data-view-target="menu"><img alt="" aria-hidden="true" loading="lazy" src="https://ik.imagekit.io/mpaycleancare/MPAY%20JS/order-food-svgrepo-com.svg"/><span>Menu</span></a><a class="selma-primary-link" href="#selma-reservation" data-view-target="reservation" id="open-order-from-nav"><img alt="" aria-hidden="true" loading="lazy" src="https://ik.imagekit.io/mpaycleancare/MPAY%20JS/venue-booking-svgrepo-com.svg"/><span>Reservasi</span></a><a class="selma-primary-link" href="#selma-social" data-view-target="social"><img alt="" aria-hidden="true" loading="lazy" src="https://ik.imagekit.io/mpaycleancare/MPAY%20JS/social-network-social-media-svgrepo-com.svg"/><span>Sosial Media</span></a></div></nav><div class="w-full max-w-7xl mx-auto glass-effect shadow-lg rounded-2xl relative mt-4 overflow-hidden" id="promo-carousel" data-primary-view="home">
 <!-- PERUBAHAN: Menambah min-height agar container tidak collapse saat transisi --><div class="relative min-h-[100px]" id="carousel-container">
 <!-- Slide 1 (Teks Promo) - Dibuat 'active' --><div class="carousel-slide active">
 <!-- PERUBAHAN: Teks diubah --><div class="promo-slide-content-text">
@@ -1151,6 +1327,10 @@ function chooseItem(btn){
  if(pizza) options=`<label class="selma-confirm-option"><span>Ukuran</span><select id="selma-confirm-size"><option value="M">Medium — ${pizza[1]}K</option><option value="L">Large — ${pizza[2]}K</option></select></label>`;
  else if(raw.includes('hot/ice')||raw.includes('hot / ice')) options='<label class="selma-confirm-option"><span>Suhu</span><select id="selma-confirm-temp"><option value="ICE">Ice</option><option value="HOT">Hot</option></select></label>';
  else if(raw.includes('iced only')||raw.includes('ice only')) options='<p class="selma-muted">Produk ini hanya tersedia dalam keadaan dingin (Ice).</p>';
+ const visual=btn.querySelector('.product-visual')?.textContent?.trim()||'🍽️';
+ $('selma-add-confirm-title').textContent='Detail Menu';
+ $('selma-add-confirm').querySelector('.confirm-mark').textContent=visual;
+ $('selma-add-confirm').querySelector('.confirm-mark').setAttribute('aria-label',`Ilustrasi ${info.name}`);
  $('selma-confirm-product').textContent=`${info.name} · ${money(info.price)}`;
  $('selma-confirm-options').innerHTML=options;
  $('selma-confirm-qty').value='1'; pendingItem={...info,price:info.price,option:''}; show('selma-add-confirm');
