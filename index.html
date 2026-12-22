@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- V45: safe loading optimizations; no feature or interaction removed. -->
 <html lang="id">
 <head>
 <meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
@@ -18,7 +19,7 @@
 <meta content="#ffffff" name="theme-color"/><meta content="light" name="color-scheme"/>
 <link href="https://ik.imagekit.io/mpaycleancare/halaman_1/1000190639.ico" rel="icon" type="image/x-icon"/><link href="https://ik.imagekit.io/mpaycleancare/halaman_1/1000190639.ico" rel="shortcut icon" type="image/x-icon"/><link href="./manifest.webmanifest" rel="manifest"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=Playfair+Display:wght@700;800;900&amp;display=swap" rel="stylesheet"/>
-<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
 <style>
 :root{--cyan:#02B3BD;--teal:#025E63;--action:#16C2E1;--gold:#FFB703;--ink:#071214;--panel:rgba(8,24,26,.88);--line:rgba(2,179,189,.34);--white:#f7ffff;--muted:#c3d7d8;--shadow:0 18px 48px rgba(0,0,0,.34)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:1rem}body{margin:0;min-width:320px;background:#000 url("https://ik.imagekit.io/fwg5oz9yo3/Selma%20Projects%20/watermark%20and%20background%20.png?updatedAt=1761312663141") center center/cover fixed no-repeat;color:var(--white);font-family:Inter,Arial,sans-serif;line-height:1.55;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;z-index:-1;background:rgba(0,0,0,.42);pointer-events:none}body.install-locked{overflow:hidden;height:100svh}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}img{max-width:100%}a{color:inherit}.font-display,h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.18}.site-shell{width:min(100% - 32px,1280px);margin-inline:auto}.glass-effect{background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);backdrop-filter:blur(18px)}
@@ -1458,12 +1459,12 @@ body:not(.install-locked){padding-bottom:calc(104px + env(safe-area-inset-bottom
 <body class="install-locked">
 <audio id="click-sound" preload="auto" src="https://cdn.freesound.org/previews/403/403009_5121236-lq.mp3"></audio>
 <section class="selma-welcome" id="selma-home" data-primary-view="home"><div class="welcome-kicker">WELCOME TO SELMA</div><h1>Selma Resto &amp; Cafe</h1><p>Tempat singgah untuk menikmati hidangan pilihan, kopi dan minuman segar, serta momen kebersamaan. Berlokasi di Banjar, Selma menyambut Anda untuk makan, ngopi, dan hangout dalam suasana nyaman.</p><span class="welcome-location"><i data-lucide="map-pin"></i> Banjar, Jawa Barat</span></section><section class="selma-order-ticker" aria-label="Selamat datang di SelmaApp"><div class="selma-ticker-head"><span class="selma-live-dot"></span><b>AKTIVITAS PESANAN</b><small>www.selmaresto.my.id</small></div><div class="selma-ticker-window"><div id="selma-ticker-track" class="selma-ticker-track" aria-live="off"></section>
-<section class="selma-home-hero" data-primary-view="home" aria-label="Selma Resto and Cafe hero banner"><div class="selma-home-hero-visual-stack"><div class="selma-home-hero-art" aria-label="Animasi identitas visual Selma"><span class="selma-orbit-ring orbit-one" aria-hidden="true"></span><span class="selma-orbit-ring orbit-two" aria-hidden="true"></span><video class="selma-home-hero-video" autoplay muted loop playsinline preload="auto" aria-label="Animasi logo Selma"><source src="selma-hero-transparent.webm" type="video/webm">Browser Anda tidak mendukung video WebM.</video></div><div class="selma-home-hero-brand-signature"><b>SELMA</b><span>EVERY MOMENT DELICIOUS</span></div></div><div class="selma-home-hero-copy"><span class="selma-home-hero-kicker">RESTO · CAFE · GOOD MOMENTS</span><h2>Rasa yang Mengundang,<br/><em>Suasana yang Dirindukan.</em></h2><p>Nikmati hidangan favorit, kopi, dan waktu berkualitas bersama orang-orang terdekat di Selma Resto &amp; Cafe.</p><a class="selma-home-hero-cta" href="#menu-experience" data-footer-view="menu">Jelajahi Menu <i data-lucide="arrow-up-right"></i></a></div></section><nav aria-label="Navigasi utama" class="w-full max-w-7xl mx-auto p-3 mt-4 glass-effect shadow-lg rounded-2xl" id="selma-primary-nav"><div class="primary-nav-inner">
-<a class="selma-primary-link" href="#selma-home" data-view-target="home"><img alt="" aria-hidden="true" loading="lazy" src="https://ik.imagekit.io/mpaycleancare/MPAY%20JS/home-svgrepo-com.svg"/><span>Beranda</span></a>
-<a class="selma-primary-link" href="#menu-experience" data-view-target="menu"><img alt="" aria-hidden="true" loading="lazy" src="https://ik.imagekit.io/mpaycleancare/MPAY%20JS/order-food-svgrepo-com.svg"/><span>Menu</span></a>
+<section class="selma-home-hero" data-primary-view="home" aria-label="Selma Resto and Cafe hero banner"><div class="selma-home-hero-visual-stack"><div class="selma-home-hero-art" aria-label="Animasi identitas visual Selma"><span class="selma-orbit-ring orbit-one" aria-hidden="true"></span><span class="selma-orbit-ring orbit-two" aria-hidden="true"></span><video class="selma-home-hero-video" autoplay muted loop playsinline preload="metadata" aria-label="Animasi logo Selma"><source src="selma-hero-transparent.webm" type="video/webm">Browser Anda tidak mendukung video WebM.</video></div><div class="selma-home-hero-brand-signature"><b>SELMA</b><span>EVERY MOMENT DELICIOUS</span></div></div><div class="selma-home-hero-copy"><span class="selma-home-hero-kicker">RESTO · CAFE · GOOD MOMENTS</span><h2>Rasa yang Mengundang,<br/><em>Suasana yang Dirindukan.</em></h2><p>Nikmati hidangan favorit, kopi, dan waktu berkualitas bersama orang-orang terdekat di Selma Resto &amp; Cafe.</p><a class="selma-home-hero-cta" href="#menu-experience" data-footer-view="menu">Jelajahi Menu <i data-lucide="arrow-up-right"></i></a></div></section><nav aria-label="Navigasi utama" class="w-full max-w-7xl mx-auto p-3 mt-4 glass-effect shadow-lg rounded-2xl" id="selma-primary-nav"><div class="primary-nav-inner">
+<a class="selma-primary-link" href="#selma-home" data-view-target="home"><img alt="" aria-hidden="true" loading="lazy" src="https://ik.imagekit.io/mpaycleancare/MPAY%20JS/home-svgrepo-com.svg"/ decoding="async"><span>Beranda</span></a>
+<a class="selma-primary-link" href="#menu-experience" data-view-target="menu"><img alt="" aria-hidden="true" loading="lazy" src="https://ik.imagekit.io/mpaycleancare/MPAY%20JS/order-food-svgrepo-com.svg"/ decoding="async"><span>Menu</span></a>
 <button class="selma-nav-primary-action" type="button" data-nav-primary-action aria-label="Mulai pesan" title="Mulai pesan"><i data-lucide="plus"></i></button>
-<a class="selma-primary-link" href="#selma-reservation" data-view-target="reservation" id="open-order-from-nav"><img alt="" aria-hidden="true" loading="lazy" src="https://ik.imagekit.io/mpaycleancare/MPAY%20JS/venue-booking-svgrepo-com.svg"/><span>Reservasi</span></a>
-<a class="selma-primary-link" href="#selma-social" data-view-target="social"><img alt="" aria-hidden="true" loading="lazy" src="https://ik.imagekit.io/mpaycleancare/MPAY%20JS/social-network-social-media-svgrepo-com.svg"/><span>Sosial Media</span></a>
+<a class="selma-primary-link" href="#selma-reservation" data-view-target="reservation" id="open-order-from-nav"><img alt="" aria-hidden="true" loading="lazy" src="https://ik.imagekit.io/mpaycleancare/MPAY%20JS/venue-booking-svgrepo-com.svg"/ decoding="async"><span>Reservasi</span></a>
+<a class="selma-primary-link" href="#selma-social" data-view-target="social"><img alt="" aria-hidden="true" loading="lazy" src="https://ik.imagekit.io/mpaycleancare/MPAY%20JS/social-network-social-media-svgrepo-com.svg"/ decoding="async"><span>Sosial Media</span></a>
 </div></nav><div class="w-full max-w-7xl mx-auto glass-effect shadow-lg rounded-2xl relative mt-4 overflow-hidden" id="promo-carousel" data-primary-view="home">
 <!-- PERUBAHAN: Menambah min-height agar container tidak collapse saat transisi --><div class="relative min-h-[100px]" id="carousel-container">
 <!-- Slide 1 (Teks Promo) - Dibuat 'active' --><div class="carousel-slide active">
@@ -1995,10 +1996,10 @@ body:not(.install-locked){padding-bottom:calc(104px + env(safe-area-inset-bottom
 <div class="selma-location-actions"><div><b>Lokasi Selma Resto &amp; Cafe</b><small id="selma-location-status">Aktifkan lokasi untuk melihat rute, jarak, dan estimasi waktu perjalanan.</small></div><button type="button" id="selma-use-location">Lokasi Saya <i data-lucide="navigation"></i></button></div>
 </div>
 <div class="selma-social-grid">
-<a class="selma-social-tile social-instagram" href="https://www.instagram.com/selmarestoandcafe?hvrq=MW12c2xobmQ3d3JpNA==" target="_blank" rel="noopener noreferrer"><span class="social-tile-icon"><img alt="" src="https://ik.imagekit.io/mpaycleancare/MPAY%20JS/instagram-1-svgrepo-com.svg?updatedAt=1796787587039"></span><span><b>Instagram</b><small>@selmarestoandcafe</small></span><i class="social-arrow" data-lucide="arrow-up-right"></i></a>
-<a class="selma-social-tile social-tiktok" href="https://www.tiktok.com/@selmarestoandcafe?_r=1&amp;_t=ZS-9CQCYmrGOgs" target="_blank" rel="noopener noreferrer"><span class="social-tile-icon"><img alt="" src="https://ik.imagekit.io/mpaycleancare/MPAY%20JS/tiktok-svgrepo-com.svg?updatedAt=1796787586857"></span><span><b>TikTok</b><small>@selmarestoandcafe</small></span><i class="social-arrow" data-lucide="arrow-up-right"></i></a>
-<a class="selma-social-tile social-whatsapp" href="https://wa.me/6281318675740" target="_blank" rel="noopener noreferrer"><span class="social-tile-icon"><img alt="" src="https://ik.imagekit.io/mpaycleancare/MPAY%20JS/whatsapp-business.svg"></span><span><b>WhatsApp</b><small>Hubungi Selma</small></span><i class="social-arrow" data-lucide="arrow-up-right"></i></a>
-<a class="selma-social-tile social-maps" href="https://share.google/CiV5oB5aIwsHWYS1D" target="_blank" rel="noopener noreferrer"><span class="social-tile-icon"><img alt="" src="https://ik.imagekit.io/mpaycleancare/MPAY%20JS/map-gps-svgrepo-com.svg?updatedAt=1796787586916"></span><span><b>Google Maps</b><small>Temukan lokasi Selma</small></span><i class="social-arrow" data-lucide="arrow-up-right"></i></a>
+<a class="selma-social-tile social-instagram" href="https://www.instagram.com/selmarestoandcafe?hvrq=MW12c2xobmQ3d3JpNA==" target="_blank" rel="noopener noreferrer"><span class="social-tile-icon"><img alt="" src="https://ik.imagekit.io/mpaycleancare/MPAY%20JS/instagram-1-svgrepo-com.svg?updatedAt=1796787587039" loading="lazy" decoding="async"></span><span><b>Instagram</b><small>@selmarestoandcafe</small></span><i class="social-arrow" data-lucide="arrow-up-right"></i></a>
+<a class="selma-social-tile social-tiktok" href="https://www.tiktok.com/@selmarestoandcafe?_r=1&amp;_t=ZS-9CQCYmrGOgs" target="_blank" rel="noopener noreferrer"><span class="social-tile-icon"><img alt="" src="https://ik.imagekit.io/mpaycleancare/MPAY%20JS/tiktok-svgrepo-com.svg?updatedAt=1796787586857" loading="lazy" decoding="async"></span><span><b>TikTok</b><small>@selmarestoandcafe</small></span><i class="social-arrow" data-lucide="arrow-up-right"></i></a>
+<a class="selma-social-tile social-whatsapp" href="https://wa.me/6281318675740" target="_blank" rel="noopener noreferrer"><span class="social-tile-icon"><img alt="" src="https://ik.imagekit.io/mpaycleancare/MPAY%20JS/whatsapp-business.svg" loading="lazy" decoding="async"></span><span><b>WhatsApp</b><small>Hubungi Selma</small></span><i class="social-arrow" data-lucide="arrow-up-right"></i></a>
+<a class="selma-social-tile social-maps" href="https://share.google/CiV5oB5aIwsHWYS1D" target="_blank" rel="noopener noreferrer"><span class="social-tile-icon"><img alt="" src="https://ik.imagekit.io/mpaycleancare/MPAY%20JS/map-gps-svgrepo-com.svg?updatedAt=1796787586916" loading="lazy" decoding="async"></span><span><b>Google Maps</b><small>Temukan lokasi Selma</small></span><i class="social-arrow" data-lucide="arrow-up-right"></i></a>
 </div></div></section><div id="short-view-footer-gap" aria-hidden="true"></div><footer class="site-shell site-footer" data-primary-view="footer">
 <h3 class="font-display text-xl font-bold text-white mb-4">Selma Resto &amp; Cafe</h3><div class="footer-quick-links"><a href="#selma-home" data-footer-view="home">Beranda</a><a href="#menu-experience" data-footer-view="menu">Menu</a><a href="#selma-reservation" data-footer-view="reservation">Reservasi</a><a href="#selma-social" data-footer-view="social">Sosial Media</a></div>
 <!-- Alamat (Bisa diklik ke Google Maps) --><a class="text-white text-sm mb-4 block hover:underline" href="https://share.google/CiV5oB5aIwsHWYS1D" rel="noopener noreferrer" target="_blank">
@@ -2011,7 +2012,7 @@ body:not(.install-locked){padding-bottom:calc(104px + env(safe-area-inset-bottom
 <!-- Creator Credit --><p class="text-xs text-white mt-5 pt-3 border-t border-gray-400/50">
 <!-- PERUBAHAN: Teks dan ikon diubah -->Selma Reserve This Website Copyright Owner by Selma Resto &amp; Cafe
         </p>
-</footer><button aria-label="Kembali ke atas" id="selma-jump-top" title="Kembali ke atas" type="button"><i data-lucide="arrow-up"></i></button><button aria-label="Buka keranjang" aria-live="polite" class="selma-cart-fab" hidden id="selma-cart-open" type="button"><span class="selma-cart-fab-icon"><img alt="" height="22" src="https://ik.imagekit.io/mpaycleancare/MPAY%20JS/order-list-svgrepo-com.svg" width="22"/></span><span class="selma-cart-fab-copy"><strong>Keranjang</strong><small id="selma-cart-fab-total">Lihat pesanan</small></span><span class="selma-pill" id="selma-cart-count">0</span></button>
+</footer><button aria-label="Kembali ke atas" id="selma-jump-top" title="Kembali ke atas" type="button"><i data-lucide="arrow-up"></i></button><button aria-label="Buka keranjang" aria-live="polite" class="selma-cart-fab" hidden id="selma-cart-open" type="button"><span class="selma-cart-fab-icon"><img alt="" height="22" src="https://ik.imagekit.io/mpaycleancare/MPAY%20JS/order-list-svgrepo-com.svg" width="22"/ loading="lazy" decoding="async"></span><span class="selma-cart-fab-copy"><strong>Keranjang</strong><small id="selma-cart-fab-total">Lihat pesanan</small></span><span class="selma-pill" id="selma-cart-count">0</span></button>
 <div aria-labelledby="selma-add-confirm-title" aria-modal="true" class="selma-modal" id="selma-add-confirm" role="dialog"><div class="selma-skeleton-backdrop" aria-hidden="true"><div class="skel-top"><i></i><i></i></div><div class="skel-hero"><i></i><i></i><i></i></div><div class="skel-grid"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="skel-bottom"><i></i><i></i></div></div><div class="selma-panel selma-confirm-panel"><div class="confirm-mark">🛒</div><h2 id="selma-add-confirm-title">Tambahkan ke Keranjang?</h2><p class="selma-muted" id="selma-confirm-product">Produk pilihan Anda</p><div id="selma-confirm-options"></div><label class="selma-label" for="selma-confirm-qty">Jumlah</label><input class="selma-field" id="selma-confirm-qty" max="99" min="1" type="number" value="1"/><div class="confirm-actions confirm-actions-stack"><button class="selma-action" id="selma-confirm-add-btn" type="button">Ya, Tambahkan</button><button class="selma-secondary" id="selma-confirm-add-continue" type="button">＋ Tambahkan Menu Lainnya</button><button class="selma-text-cancel" data-close="selma-add-confirm" type="button">Batal</button></div></div></div><div aria-labelledby="selma-cart-title" aria-modal="true" class="selma-modal" id="selma-cart-modal" role="dialog"><div class="selma-panel">
 <div class="flex items-center justify-between gap-3"><h2 class="text-2xl font-display font-bold" id="selma-cart-title">Keranjang Pesanan</h2><button class="selma-secondary" data-close="selma-cart-modal" type="button">Tutup ✕</button></div>
 <div class="mt-3" id="selma-cart-lines"></div><div class="selma-line"><strong>Total</strong><strong id="selma-cart-total">Rp0</strong></div>
@@ -2035,7 +2036,7 @@ body:not(.install-locked){padding-bottom:calc(104px + env(safe-area-inset-bottom
 <div aria-labelledby="selma-install-title" aria-modal="true" class="selma-install-screen" id="selma-install-screen" role="dialog">
 <div aria-hidden="true" class="selma-install-backdrop"></div>
 <div class="selma-install-card">
-<div class="install-mark"><img alt="Ikon Selma Resto" onerror="this.style.display='none'" src="https://ik.imagekit.io/mpaycleancare/halaman_1/1000190639.ico"/></div>
+<div class="install-mark"><img alt="Ikon Selma Resto" onerror="this.style.display='none'" src="https://ik.imagekit.io/mpaycleancare/halaman_1/1000190639.ico"/ loading="lazy" decoding="async"></div>
 <p class="eyebrow">WELCOME TO SELMA</p>
 <h1 id="selma-install-title">Install Selma App</h1>
 <p class="install-lead">Untuk melanjutkan ke website dan melakukan pemesanan, pasang Selma di perangkat Anda terlebih dahulu.</p>
@@ -2094,29 +2095,14 @@ function chooseItem(btn){
  if(pizza) options=`<label class="selma-confirm-option"><span>Ukuran</span><select id="selma-confirm-size"><option value="M">Medium — ${pizza[1]}K</option><option value="L">Large — ${pizza[2]}K</option></select></label>`;
  else if(raw.includes('hot/ice')||raw.includes('hot / ice')) options='<label class="selma-confirm-option"><span>Suhu</span><select id="selma-confirm-temp"><option value="ICE">Ice</option><option value="HOT">Hot</option></select></label>';
  else if(raw.includes('iced only')||raw.includes('ice only')) options='<p class="selma-muted">Produk ini hanya tersedia dalam keadaan dingin (Ice).</p>';
- const visual=btn.querySelector('.product-visual');
- const confirmMark=$('selma-add-confirm').querySelector('.confirm-mark');
- const menuImage=visual?.querySelector('img');
+ const visual=btn.querySelector('.product-visual')?.textContent?.trim()||'🍽️';
  $('selma-add-confirm-title').textContent='Detail Menu';
- confirmMark.replaceChildren();
- if(menuImage && (menuImage.currentSrc || menuImage.src)){
-   const previewImage=document.createElement('img');
-   previewImage.className='selma-confirm-preview-image';
-   previewImage.src=menuImage.currentSrc || menuImage.src;
-   previewImage.alt=`Foto ${info.name}`;
-   previewImage.loading='eager';
-   previewImage.decoding='async';
-   confirmMark.appendChild(previewImage);
- } else {
-   confirmMark.textContent=visual?.textContent?.trim()||'🍽️';
- }
- confirmMark.setAttribute('aria-label',`Ilustrasi ${info.name}`);
+ $('selma-add-confirm').querySelector('.confirm-mark').textContent=visual;
+ $('selma-add-confirm').querySelector('.confirm-mark').setAttribute('aria-label',`Ilustrasi ${info.name}`);
  $('selma-confirm-product').textContent=`${info.name} · ${money(info.price)}`;
  $('selma-confirm-options').innerHTML=options;
  $('selma-confirm-qty').value='1'; pendingItem={...info,price:info.price,option:''}; show('selma-add-confirm');
 }
-window.chooseItem = chooseItem;
-
 document.querySelectorAll('button.menu-item-desc').forEach(btn=>{btn.type='button';btn.addEventListener('click',()=>chooseItem(btn))});
 function commitPendingItem(){
  if(!pendingItem)return false;
@@ -3440,323 +3426,5 @@ if(slides.length){let index=0,timer=0;const show=n=>{index=(n+slides.length)%sli
 /* Hero logo is an animated WebP image; no video player fallback is required. */
 })();
 </script>
-
-
-
-<style id="selma-confirm-menu-image-fix">
-#selma-add-confirm .confirm-mark .selma-confirm-preview-image{
-  display:block!important;
-  width:100%!important;
-  height:100%!important;
-  min-width:0!important;
-  min-height:0!important;
-  max-width:100%!important;
-  max-height:100%!important;
-  object-fit:contain!important;
-  object-position:center!important;
-  border:0!important;
-  border-radius:inherit!important;
-  background:transparent!important;
-  box-shadow:none!important;
-}
-</style>
-
-<!-- SELMA LIVE MENU API V2 - INTEGRASI STRUKTUR ASLI -->
-<style>
-.menu-item-desc .product-visual {
-  overflow:hidden;
-  min-width:0;
-}
-.menu-item-desc .product-visual .selma-api-photo {
-  width:100%;
-  height:100%;
-  min-height:105px;
-  max-width:100%;
-  object-fit:cover;
-  object-position:center;
-  border-radius:11px;
-  display:block;
-}
-.selma-api-no-photo {
-  width:100%;
-  height:105px;
-  display:grid;
-  place-items:center;
-  text-align:center;
-  padding:8px;
-  border-radius:11px;
-  background:#f1f3f5;
-  color:#687386;
-  font-size:11px;
-  font-weight:700;
-}
-</style>
-
-<script>
-(function () {
-  'use strict';
-
-  const API_URL =
-    'https://script.google.com/macros/s/AKfycbxP8XswZZtP27a6hePBQJfIjkpHvMnsnydCQ-wga_z1-Z9aJPjSbzvCSoIXPdIR3c-U/exec';
-
-  const CATEGORY_NAMES = {
-    food: 'Food',
-    dessert: 'Dessert & Pastry',
-    coffee: 'Coffee',
-    noncoffee: 'Non Coffee',
-    other: 'Other',
-    seasonal: 'Seasonal'
-  };
-
-  function moneyDisplay(item) {
-    const display = String(item.priceDisplay || '').trim();
-
-    if (/^[0-9]+(?:[.,][0-9]+)?\s*K$/i.test(display)) {
-      return display;
-    }
-
-    const price = Number(item.price || 0);
-    return Number.isFinite(price) ? (price / 1000) + 'K' : '0K';
-  }
-
-  function createMenuCard(item) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'menu-item-desc';
-    button.dataset.itemName = item.name || 'Menu Selma';
-    button.dataset.itemId = item.id || '';
-    button.dataset.selmaApiMenu = 'true';
-
-    const visual = document.createElement('span');
-    visual.className = 'product-visual';
-    visual.setAttribute('aria-hidden', 'true');
-
-    if (item.imageUrl) {
-      const img = document.createElement('img');
-      img.className = 'selma-api-photo';
-      const sourceUrl = String(item.imageUrl || item.image_url || item.urlGambar || '').trim();
-
-      // Drive dapat menyajikan file melalui beberapa endpoint. Coba beberapa
-      // format secara berurutan karena endpoint download kadang mengembalikan
-      // halaman perantara, bukan byte gambar yang dapat ditampilkan di <img>.
-      function getDriveImageCandidates(url) {
-        const candidates = [];
-        const add = value => {
-          if (value && !candidates.includes(value)) candidates.push(value);
-        };
-
-        let id = '';
-        try {
-          const parsed = new URL(url, window.location.href);
-          id = parsed.pathname.match(/\/file\/d\/([^/]+)/i)?.[1] || parsed.searchParams.get('id') || '';
-        } catch (_) {
-          const pathMatch = url.match(/\/file\/d\/([^/?#]+)/i);
-          const queryMatch = url.match(/[?&]id=([^&]+)/i);
-          id = pathMatch ? pathMatch[1] : (queryMatch ? queryMatch[1] : '');
-        }
-
-        // Coba URL persis dari API terlebih dahulu. URL ini sudah dibuktikan
-        // dapat dibuka di Chrome Incognito oleh pemilik website.
-        add(url);
-
-        if (id && /drive\.google\.com|drive\.usercontent\.google\.com/i.test(url)) {
-          const encodedId = encodeURIComponent(id);
-          add('https://drive.usercontent.google.com/download?id=' + encodedId + '&export=view&authuser=0');
-          add('https://drive.google.com/uc?export=view&id=' + encodedId);
-          add('https://drive.google.com/thumbnail?id=' + encodedId + '&sz=w1200');
-          add('https://lh3.googleusercontent.com/d/' + encodedId + '=w1200');
-        }
-
-        return candidates;
-      }
-
-      const imageCandidates = getDriveImageCandidates(sourceUrl);
-      let imageCandidateIndex = 0;
-
-      img.alt = item.name || 'Foto menu Selma';
-      img.loading = 'lazy';
-      img.decoding = 'async';
-      // Jangan paksa no-referrer: Drive dapat memakai konteks request/referrer
-      // untuk mengarahkan file publik ke endpoint gambar yang benar.
-
-      img.onerror = function () {
-        imageCandidateIndex += 1;
-
-        if (imageCandidateIndex < imageCandidates.length) {
-          this.src = imageCandidates[imageCandidateIndex];
-          return;
-        }
-
-        const label = document.createElement('span');
-        label.className = 'selma-api-no-photo';
-        label.textContent = 'GAMBAR TIDAK DAPAT DIMUAT';
-        visual.replaceChildren(label);
-      };
-
-      if (imageCandidates.length) {
-        img.src = imageCandidates[0];
-      } else {
-        const label = document.createElement('span');
-        label.className = 'selma-api-no-photo';
-        label.textContent = 'GAMBAR TIDAK DAPAT DIMUAT';
-        visual.appendChild(label);
-      }
-
-      visual.appendChild(img);
-    } else {
-      const label = document.createElement('span');
-      label.className = 'selma-api-no-photo';
-      label.textContent = 'BELUM ADA GAMBAR';
-      visual.appendChild(label);
-    }
-
-    const icon = document.createElement('i');
-    icon.className = 'menu-item-icon';
-    icon.setAttribute('data-lucide', 'utensils');
-
-    const name = document.createElement('strong');
-    name.textContent = item.name || 'Menu Selma';
-
-    const price = document.createElement('span');
-    price.className = 'menu-price';
-    price.textContent = moneyDisplay(item);
-
-    const addIcon = document.createElement('span');
-    addIcon.className = 'product-add-icon';
-    addIcon.setAttribute('aria-hidden', 'true');
-
-    const cartIcon = document.createElement('i');
-    cartIcon.setAttribute('data-lucide', 'shopping-cart');
-    addIcon.appendChild(cartIcon);
-
-    button.append(visual, icon, name, price, addIcon);
-
-    if (item.description) {
-      const description = document.createElement('small');
-      description.textContent = item.description;
-      button.appendChild(description);
-    }
-
-    return button;
-  }
-
-  function loadMenu(data) {
-    if (!data || data.ok !== true || !Array.isArray(data.items)) {
-      console.warn('SELMA API V2: data tidak valid.');
-      return;
-    }
-
-    const pages = {};
-
-    document.querySelectorAll('.menu-category-page').forEach(page => {
-      const key = String(page.dataset.categoryPage || '').toLowerCase();
-      pages[key] = page;
-    });
-
-    const missing = Object.keys(CATEGORY_NAMES).filter(key => !pages[key]);
-
-    if (missing.length) {
-      console.error('Kategori HTML tidak ditemukan:', missing);
-      return;
-    }
-
-    const groups = {};
-
-    data.items.forEach(item => {
-      const category = String(item.category || '').toLowerCase();
-
-      if (!CATEGORY_NAMES[category]) return;
-
-      const subcategory = String(item.subcategory || 'Menu Lainnya').trim();
-      const key = category + '||' + subcategory;
-
-      if (!groups[key]) {
-        groups[key] = {
-          category: category,
-          subcategory: subcategory,
-          items: []
-        };
-      }
-
-      groups[key].items.push(item);
-    });
-
-    Object.keys(CATEGORY_NAMES).forEach(category => {
-      pages[category].replaceChildren();
-    });
-
-    Object.values(groups).forEach(group => {
-      const section = document.createElement('section');
-      section.className = 'menu-subcategory';
-
-      const heading = document.createElement('h2');
-      heading.className = 'subcategory-heading';
-      heading.textContent = group.subcategory;
-
-      const grid = document.createElement('div');
-      grid.className = 'menu-grid';
-
-      group.items.forEach(item => {
-        grid.appendChild(createMenuCard(item));
-      });
-
-      section.append(heading, grid);
-      pages[group.category].appendChild(section);
-    });
-
-    if (window.lucide) {
-      window.lucide.createIcons();
-    }
-
-    document.documentElement.dataset.selmaApiV2 = 'loaded';
-
-    console.info(
-      'SELMA API V2 berhasil:',
-      data.items.length,
-      'data menu diterima.'
-    );
-  }
-
-  window.SELMA_API_V2_CALLBACK = loadMenu;
-
-  function requestMenu() {
-    const oldScript = document.getElementById('selma-api-v2-script');
-    if (oldScript) oldScript.remove();
-
-    const script = document.createElement('script');
-    script.id = 'selma-api-v2-script';
-
-    script.src = API_URL +
-      (API_URL.includes('?') ? '&' : '?') +
-      'callback=SELMA_API_V2_CALLBACK';
-
-    script.onerror = function () {
-      console.warn('SELMA API V2 gagal dimuat. Menu HTML lama dipertahankan.');
-      document.documentElement.dataset.selmaApiV2 = 'fallback';
-    };
-
-    document.head.appendChild(script);
-  }
-
-  document.addEventListener('click', function (event) {
-    const button = event.target.closest(
-      'button.menu-item-desc[data-selma-api-menu="true"]'
-    );
-
-    if (!button) return;
-
-    if (typeof window.chooseItem === 'function') {
-      window.chooseItem(button);
-    } else {
-      console.error('Fungsi Detail Menu Selma tidak ditemukan.');
-    }
-  }, true);
-
-  requestMenu();
-  setInterval(requestMenu, 60000);
-
-})();
-</script>
-<!-- AKHIR SELMA LIVE MENU API V2 -->
 
 </body></html>
