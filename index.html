@@ -3502,46 +3502,52 @@ if(slides.length){let index=0,timer=0;const show=n=>{index=(n+slides.length)%sli
     if (item.imageUrl) {
       const img = document.createElement('img');
       img.className = 'selma-api-photo';
-      const sourceUrl = String(item.imageUrl || '').trim();
+      const sourceUrl = String(item.imageUrl || item.image_url || item.urlGambar || '').trim();
 
-      // Normalisasi tautan Drive menjadi URL gambar langsung.
-      // Mendukung format /file/d/ID/view, open?id=ID, dan uc?id=ID.
-      function getDirectDriveImageUrl(url) {
-        if (!/drive\.google\.com/i.test(url)) return url;
+      // Drive dapat menyajikan file melalui beberapa endpoint. Coba beberapa
+      // format secara berurutan karena endpoint download kadang mengembalikan
+      // halaman perantara, bukan byte gambar yang dapat ditampilkan di <img>.
+      function getDriveImageCandidates(url) {
+        const candidates = [];
+        const add = value => {
+          if (value && !candidates.includes(value)) candidates.push(value);
+        };
 
         let id = '';
-        const pathMatch = url.match(/\/file\/d\/([^/?#]+)/i);
-        const queryMatch = url.match(/[?&]id=([^&]+)/i);
-
-        if (pathMatch) id = pathMatch[1];
-        else if (queryMatch) {
-          try { id = decodeURIComponent(queryMatch[1].replace(/\+/g, '%20')); }
-          catch (_) { id = queryMatch[1]; }
+        try {
+          const parsed = new URL(url, window.location.href);
+          id = parsed.pathname.match(/\/file\/d\/([^/]+)/i)?.[1] || parsed.searchParams.get('id') || '';
+        } catch (_) {
+          const pathMatch = url.match(/\/file\/d\/([^/?#]+)/i);
+          const queryMatch = url.match(/[?&]id=([^&]+)/i);
+          id = pathMatch ? pathMatch[1] : (queryMatch ? queryMatch[1] : '');
         }
 
-        if (!id) return url;
+        if (id && /drive\.google\.com|drive\.usercontent\.google\.com/i.test(url)) {
+          const encodedId = encodeURIComponent(id);
+          add('https://drive.google.com/thumbnail?id=' + encodedId + '&sz=w1200');
+          add('https://lh3.googleusercontent.com/d/' + encodedId + '=w1200');
+          add('https://drive.google.com/uc?export=view&id=' + encodedId);
+          add('https://drive.usercontent.google.com/download?id=' + encodedId + '&export=view&authuser=0');
+        }
 
-        return 'https://drive.usercontent.google.com/download?id=' +
-          encodeURIComponent(id) + '&export=view&authuser=0';
+        add(url);
+        return candidates;
       }
 
-      const directUrl = getDirectDriveImageUrl(sourceUrl);
-      img.src = directUrl;
+      const imageCandidates = getDriveImageCandidates(sourceUrl);
+      let imageCandidateIndex = 0;
+
       img.alt = item.name || 'Foto menu Selma';
       img.loading = 'lazy';
       img.decoding = 'async';
       img.referrerPolicy = 'no-referrer';
 
-      // Jika URL langsung gagal, coba URL API asli satu kali.
-      img.dataset.selmaOriginalUrl = sourceUrl;
-      img.dataset.selmaFallbackTried = 'false';
-
       img.onerror = function () {
-        if (this.dataset.selmaFallbackTried !== 'true' &&
-            this.dataset.selmaOriginalUrl &&
-            this.src !== this.dataset.selmaOriginalUrl) {
-          this.dataset.selmaFallbackTried = 'true';
-          this.src = this.dataset.selmaOriginalUrl;
+        imageCandidateIndex += 1;
+
+        if (imageCandidateIndex < imageCandidates.length) {
+          this.src = imageCandidates[imageCandidateIndex];
           return;
         }
 
@@ -3550,6 +3556,15 @@ if(slides.length){let index=0,timer=0;const show=n=>{index=(n+slides.length)%sli
         label.textContent = 'GAMBAR TIDAK DAPAT DIMUAT';
         visual.replaceChildren(label);
       };
+
+      if (imageCandidates.length) {
+        img.src = imageCandidates[0];
+      } else {
+        const label = document.createElement('span');
+        label.className = 'selma-api-no-photo';
+        label.textContent = 'GAMBAR TIDAK DAPAT DIMUAT';
+        visual.appendChild(label);
+      }
 
       visual.appendChild(img);
     } else {
